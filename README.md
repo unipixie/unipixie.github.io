@@ -7,11 +7,13 @@ This repository contains the source code for the [UniPixie project webpage](http
 If you find UniPixie useful for your work please cite:
 
 ```bibtex
-@inproceedings{huang2026unipixie,
-  author    = {Huang, Qilin and Huynh, Quynh Anh and Le, Long and Wang, Chen and Chen, Chuhao and Lucas, Ryan and Eaton, Eric and Liu, Lingjie},
-  title     = {UniPixie: Unified and Probabilistic 3D Physics Learning via Flow Matching},
-  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
-  year      = {2026},
+@InProceedings{Huang_2026_CVPR,
+    author    = {Huang, Qilin and Huynh, Quynh Anh and Le, Long and Wang, Chen and Chen, Chuhao and Lucas, Ryan and Eaton, Eric and Liu, Lingjie},
+    title     = {UniPixie: Unified and Probabilistic 3D Physics Learning via Flow Matching},
+    booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+    month     = {June},
+    year      = {2026},
+    pages     = {19907-19916}
 }
 ```
 

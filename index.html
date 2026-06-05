@@ -1,32 +1,36 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['\\(', '\\)']],
+      displayMath: [['\\[', '\\]']]
+    },
+    svg: {
+      fontCache: 'global'
+    }
+  };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 
 <head>
   <meta charset="utf-8">
-  <meta name="description" content="UniPixie project page.">
-  <meta name="keywords" content="UniPixie, Physical Parameters, 3D Reconstruction">
+  <meta name="description"
+    content="UniPixie generates a controllable soft-to-stiff spectrum of simulation-ready 3D physical parameters from visual input.">
+  <meta name="keywords"
+    content="UniPixie, 3D physics learning, flow matching, physical property prediction, multi-solver simulation, MPM, LBS, Spring-Mass">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>UniPixie: Unified and Probabilistic 3D Physics Learning via Flow Matching</title>
 
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./static/css/bulma.min.css">
   <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
   <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
-  <style>
-    /* Visually disable TODO buttons */
-    a.button[disabled],
-    a.button[disabled]:hover {
-      opacity: 0.45;
-      pointer-events: none;
-      cursor: not-allowed;
-    }
-  </style>
-  <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="./static/js/fontawesome.all.min.js"></script>
@@ -37,245 +41,200 @@
 
 <body>
 
-  <nav class="navbar" role="navigation" aria-label="main navigation">
+  <nav class="navbar project-navbar" role="navigation" aria-label="main navigation">
     <div class="navbar-brand">
-      <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <a class="navbar-item project-home" href="#">
+        <span class="icon">
+          <i class="fas fa-home"></i>
+        </span>
+        <span>UniPixie</span>
+      </a>
+
+      <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="main-navbar-menu">
         <span aria-hidden="true"></span>
         <span aria-hidden="true"></span>
         <span aria-hidden="true"></span>
       </a>
     </div>
-    <div class="navbar-menu">
-      <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
-        <a class="navbar-item" href="https://github.com/unipixie">
-          <span class="icon">
-            <i class="fas fa-home"></i>
-          </span>
-        </a>
 
-        <div class="navbar-item has-dropdown is-hoverable">
-          <a class="navbar-link">
-            More Research
-          </a>
-          <div class="navbar-dropdown">
-            <a class="navbar-item" href="javascript:void(0)" disabled title="TODO: Add link to related project">
-              [TODO: Project 1]
-            </a>
-            <a class="navbar-item" href="javascript:void(0)" disabled title="TODO: Add link to related project">
-              [TODO: Project 2]
-            </a>
-          </div>
-        </div>
+    <div id="main-navbar-menu" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#abstract">Abstract</a>
+        <a class="navbar-item" href="#overview">Overview</a>
+        <a class="navbar-item" href="#method">Method</a>
+        <a class="navbar-item" href="#results">Results</a>
+        <a class="navbar-item" href="#resources">Resources</a>
+        <a class="navbar-item" href="#bibtex">BibTeX</a>
       </div>
     </div>
   </nav>
+  <div class="side-dot-nav" aria-label="Page section navigation">
+    <a href="#abstract" class="dot-link" data-section="abstract" data-label="Abstract" aria-label="Abstract"></a>
+    <a href="#overview" class="dot-link" data-section="overview" data-label="Overview" aria-label="Overview"></a>
+    <!-- <a href="#dataset" class="dot-link" data-section="dataset" data-label="Dataset" aria-label="Dataset"></a> -->
+    <a href="#method" class="dot-link" data-section="method" data-label="Method" aria-label="Method"></a>
+    <a href="#results" class="dot-link" data-section="results" data-label="Results" aria-label="Results"></a>
+    <a href="#resources" class="dot-link" data-section="resources" data-label="Resources" aria-label="Resources"></a>
+    <a href="#bibtex" class="dot-link" data-section="bibtex" data-label="BibTeX" aria-label="BibTeX"></a>
+  </div>
 
-  <section class="hero">
+  <section class="hero project-hero">
     <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title">UniPixie: Unified and Probabilistic 3D Physics Learning via Flow
-              Matching</h1>
-            <div class="is-size-5 publication-authors">
-              <span class="author-block">
-                <a href="#">Qilin Huang</a>*<sup>†1,2</sup>,</span>
-              <span class="author-block">
-                <a href="#">Quynh Anh Huynh</a>*<sup>1</sup>,</span>
-              <span class="author-block">
-                <a href="#">Long Le</a>*<sup>1</sup>,</span>
-              <span class="author-block">
-                <a href="#">Chen Wang</a><sup>1</sup>,</span>
-              <span class="author-block">
-                <a href="#">Chuhao Chen</a><sup>1</sup>,</span>
-              <span class="author-block">
-                <a href="#">Ryan Lucas</a><sup>3</sup>,</span>
-              <span class="author-block">
-                <a href="#">Eric Eaton</a><sup>1</sup>,</span>
-              <span class="author-block">
-                <a href="#">Lingjie Liu</a><sup>1</sup></span>
-            </div>
+      <div class="container is-max-desktop has-text-centered">
 
-            <div class="is-size-5 publication-authors">
-              <span class="author-block"><sup>1</sup>University of Pennsylvania,</span>
-              <span class="author-block"><sup>2</sup>Southern University of Science and Technology,</span>
-              <span class="author-block"><sup>3</sup>MIT</span>
-            </div>
-            <div class="is-size-6 publication-authors">
-              <span class="author-block">* Denotes equal contribution</span>
-            </div>
-            <div class="is-size-6 publication-authors">
-              <span class="author-block"><sup>†</sup> Work done during an internship at UPenn</span>
-            </div>
+        <h1 class="title is-1 publication-title">
+          UniPixie: Unified and Probabilistic 3D Physics Learning via Flow Matching
+        </h1>
 
-            <div class="column has-text-centered">
-              <div class="publication-links">
-                <!-- PDF Link. -->
-                <span class="link-block">
-                  <a href="javascript:void(0)" class="external-link button is-normal is-rounded is-dark" disabled
-                    title="TODO: Add PDF Link">
-                    <span class="icon">
-                      <i class="fas fa-file-pdf"></i>
-                    </span>
-                    <span>Paper [TODO]</span>
-                  </a>
-                </span>
-                <span class="link-block">
-                  <a href="javascript:void(0)" class="external-link button is-normal is-rounded is-dark" disabled
-                    title="TODO: Add arXiv Link">
-                    <span class="icon">
-                      <i class="ai ai-arxiv"></i>
-                    </span>
-                    <span>arXiv [TODO]</span>
-                  </a>
-                </span>
-                <!-- Video Link. -->
-                <span class="link-block">
-                  <a href="javascript:void(0)" class="external-link button is-normal is-rounded is-dark" disabled
-                    title="TODO: Add Video Link">
-                    <span class="icon">
-                      <i class="fab fa-youtube"></i>
-                    </span>
-                    <span>Video [TODO]</span>
-                  </a>
-                </span>
-                <!-- Code Link. -->
-                <span class="link-block">
-                  <a href="https://github.com/unipixie/unipixie"
-                    class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fab fa-github"></i>
-                    </span>
-                    <span>Code</span>
-                  </a>
-                </span>
-                <!-- Dataset Link. -->
-                <span class="link-block">
-                  <a href="javascript:void(0)" class="external-link button is-normal is-rounded is-dark" disabled
-                    title="TODO: Add Dataset Link">
-                    <span class="icon">
-                      <i class="far fa-images"></i>
-                    </span>
-                    <span>Data [TODO]</span>
-                  </a>
-                </span>
-              </div>
-
-            </div>
-          </div>
+        <div class="is-size-5 publication-authors">
+          <span class="author-block">
+            <a href="#">Qilin Huang</a>*<sup>†1,2</sup>,
+          </span>
+          <span class="author-block">
+            <a href="#">Quynh Anh Huynh</a>*<sup>1</sup>,
+          </span>
+          <span class="author-block">
+            <a href="#">Long Le</a>*<sup>1</sup>,
+          </span>
+          <span class="author-block">
+            <a href="#">Chen Wang</a><sup>1</sup>,
+          </span>
+          <span class="author-block">
+            <a href="#">Chuhao Chen</a><sup>1</sup>,
+          </span>
+          <span class="author-block">
+            <a href="#">Ryan Lucas</a><sup>3</sup>,
+          </span>
+          <span class="author-block">
+            <a href="#">Eric Eaton</a><sup>1</sup>,
+          </span>
+          <span class="author-block">
+            <a href="#">Lingjie Liu</a><sup>1</sup>
+          </span>
         </div>
+
+        <div class="is-size-5 publication-authors mt-2">
+          <span class="author-block"><sup>1</sup>University of Pennsylvania,</span>
+          <span class="author-block"><sup>2</sup>Southern University of Science and Technology,</span>
+          <span class="author-block"><sup>3</sup>MIT</span>
+        </div>
+
+        <div class="is-size-6 publication-authors mt-2">
+          <span class="author-block">* Equal contribution</span>
+          <span class="author-block">&nbsp;&nbsp; <sup>†</sup> Work done during an internship at UPenn</span>
+        </div>
+
+        <div class="publication-links mt-4">
+          <span class="link-block">
+            <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Huang_UniPixie_Unified_and_Probabilistic_3D_Physics_Learning_via_Flow_Matching_CVPR_2026_paper.pdf"
+            class="external-link button is-normal is-rounded is-dark">
+              <span class="icon">
+                <i class="fas fa-file-pdf"></i>
+              </span>
+              <span>Paper</span>
+            </a>
+          </span>
+
+          <span class="link-block">
+            <a href="javascript:void(0)" class="external-link button is-normal is-rounded is-dark coming-soon"
+              aria-disabled="true">
+              <span class="icon">
+                <i class="ai ai-arxiv"></i>
+              </span>
+              <span>arXiv Coming Soon</span>
+            </a>
+          </span>
+
+          <span class="link-block">
+            <a href="https://www.youtube.com/watch?v=qJpzzzOEsC4"
+              class="external-link button is-normal is-rounded is-dark">
+              <span class="icon">
+                <i class="fab fa-youtube"></i>
+              </span>
+              <span>Video</span>
+            </a>
+          </span>
+
+          <span class="link-block">
+            <a href="javascript:void(0)" class="external-link button is-normal is-rounded is-dark coming-soon"
+              aria-disabled="true">
+              <span class="icon">
+                <i class="fab fa-github"></i>
+              </span>
+              <span>Code Coming Soon</span>
+            </a>
+          </span>
+
+          <span class="link-block">
+            <a href="javascript:void(0)" class="external-link button is-normal is-rounded is-dark coming-soon"
+              aria-disabled="true">
+              <span class="icon">
+                <i class="far fa-images"></i>
+              </span>
+              <span>Data Coming Soon</span>
+            </a>
+          </span>
+        </div>
+
+        <div class="project-tldr-card">
+          <p class="project-tldr">
+            <span class="brand-name">UniPixie</span> generates a controllable
+            <span class="spectrum-text">soft-to-stiff spectrum</span> of
+            <span class="highlight-text">simulation-ready 3D physical parameters</span>
+            from visual input.
+          </p>
+        </div>
+
       </div>
     </div>
   </section>
 
-  <!-- Abstract Section -->
-  <section class="section">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title is-3">Abstract</h2>
-          <div class="content has-text-justified">
-            <p>
-              Existing feed-forward networks excel at predicting a single set of physical properties from visual
-              appearance, but this point-estimate paradigm fundamentally fails to capture the real world's inherent
-              physical ambiguity. We address this by reframing physics prediction as a task of learning a controllable,
-              continuous distribution of material properties.
-            </p>
-            <p>
-              We introduce <b>UniPixie</b>, a framework trained to predict a continuous and parameterized path of
-              physically plausible material properties from a single visual input. By learning a direct mapping along an
-              object's softest-to-stiffest spectrum on our <b>PixieMultiVerse</b> dataset, UniPixie allows for
-              controllable generation of diverse, physically-valid material fields via a single intuitive parameter.
-            </p>
-            <p>
-              Crucially, UniPixie introduces a novel unified architecture to produce simulation-ready parameters for
-              diverse physics solvers, including continuum-based Material Point Method (MPM), reduced-order deformation
-              based on Linear Blend Skinning (LBS), and anchor-based Spring-Mass systems, addressing a key portability
-              issue in prior work. Experiments show our approach not only generates a rich variety of plausible dynamics
-              but also reduces Young's Modulus prediction error by over 50% against the strongest deterministic
-              baseline, bridging the gap between static point-estimates and the continuous nature of physical reality.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Teaser Section -->
   <section class="hero teaser">
     <div class="container is-max-desktop">
-      <div class="hero-body">
-        <div
-          style="background:#eee; height:300px; display:flex; flex-direction: column; align-items:center; justify-content:center; border-radius:10px; margin-bottom: 20px;">
-          <h2 class="title is-4 has-text-grey">[TODO: Teaser Video / Image]</h2>
+      <div class="hero-body pt-0">
+        <div class="teaser-card">
+          <figure class="image">
+            <img class="teaser-image" src="./static/images/teaser.png"
+              alt="UniPixie teaser showing physical property range, alpha-controlled dynamics, and multi-solver outputs.">
+          </figure>
         </div>
-        <h2 class="subtitle has-text-centered">
-          <strong>UniPixie enables controllable generation of a continuous range of physical properties from visual
-            input.</strong>
-        </h2>
+        
+        <div class="teaser-caption">
+          <span class="caption-main">
+            A single control parameter <span class="alpha-badge">α</span> produces diverse physically plausible dynamics
+          </span>
+          <span class="caption-secondary">
+            while supporting
+            <span class="solver-badge mpm-badge">MPM</span>
+            <span class="solver-badge lbs-badge">LBS</span>
+            <span class="solver-badge sm-badge">Spring-Mass</span>
+            simulation backends.
+          </span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Dataset Section -->
-  <section class="section">
+  <section class="section section-band section-abstract section-compact-top" id="abstract">
     <div class="container is-max-desktop">
       <div class="columns is-centered">
-        <div class="column is-full-width">
-          <h2 class="title is-3">PixieMultiVerse Dataset</h2>
-          <div class="content has-text-justified">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3 has-text-centered">Abstract</h2>
+          <div class="content section-copy has-text-justified">
             <p>
-              We introduce <b>PixieMultiVerse</b>, a large-scale dataset of 3D objects annotated with diverse physical
-              property ranges to facilitate controllable generation. Built upon 1410 high-quality assets, the dataset
-              uses a semi-automatic Actor-Critic VLM pipeline with human verification to provide continuous spectrums of
-              plausible material properties, ensuring physical plausibility and visual diversity.
+              Existing feed-forward methods predict a single set of physical properties from visual appearance, but
+              real-world physical behavior is inherently ambiguous. A visually similar object can be soft, stiff, or
+              anywhere in between.
             </p>
-            <div class="columns has-text-centered mt-5">
-              <div class="column">
-                <h3 class="title is-4">1410</h3>
-                <p>Assets</p>
-              </div>
-              <div class="column">
-                <h3 class="title is-4">10</h3>
-                <p>Semantic Classes</p>
-              </div>
-              <div class="column">
-                <h3 class="title is-4">3</h3>
-                <p>Physics Solvers</p>
-              </div>
-              <div class="column">
-                <h3 class="title is-4">E, ν, ρ, l</h3>
-                <p>Annotations</p>
-              </div>
-            </div>
-            <div
-              style="background:#eee; height:250px; display:flex; align-items:center; justify-content:center; border-radius:10px; margin-top:20px;">
-              <h2 class="title is-5 has-text-grey">[TODO: Dataset Distribution Plots / Examples]</h2>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Method Overview Section -->
-  <section class="section">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered">
-        <div class="column is-full-width">
-          <h2 class="title is-3">Method Overview</h2>
-          <div class="content has-text-justified">
-            <div
-              style="background:#eee; height:300px; display:flex; align-items:center; justify-content:center; border-radius:10px; margin-bottom:20px;">
-              <h2 class="title is-4 has-text-grey">[TODO: Method Architecture Diagram]</h2>
-            </div>
             <p>
-              <b>UniPixie</b> leverages a unified Perceiver-IO-like Grid Encoder to distill visual priors from distilled
-              CLIP features into a solver-agnostic latent representation. A Conditional Flow Matching Transformer (FMT)
-              decoder generates the target physical property conditioned on a control parameter α ∈ [0,1], representing
-              the interpolation from softest to stiffest states. Crucially, this unified latent space allows
-              multi-solver parameter decoding across three fundamental physics engines: Material Point Method (MPM),
-              Linear Blend Skinning (LBS), and Spring-Mass systems.
+              UniPixie reframes physics-from-vision as controllable generative modeling. Given visual input and a scalar
+              control parameter <b>α</b>, UniPixie predicts a continuous soft-to-stiff spectrum of physically plausible
+              material properties and produces simulation-ready parameters for <b>MPM</b>, <b>LBS</b>, and
+              <b>Spring-Mass</b> solvers.
+            </p>
+            <p>
+              Experiments show that UniPixie reduces Young's Modulus prediction error by over <b>50%</b> compared with
+              the strongest deterministic baseline while enabling controllable multi-solver simulation.
             </p>
           </div>
         </div>
@@ -283,167 +242,351 @@
     </div>
   </section>
 
-  <!-- Results Section -->
-  <section class="hero is-light is-small section">
+  <section class="section section-band section-overview" id="overview">
     <div class="container is-max-desktop">
-      <h2 class="title is-3 mt-4">Results</h2>
+      <h2 class="title is-3 has-text-centered">Overview</h2>
 
-      <!-- Qualitative Results (Placeholders) -->
-      <div class="columns is-centered mt-4 mb-6">
-        <div class="column is-one-third">
-          <div
-            style="background:#ddd; height:250px; display:flex; align-items:center; justify-content:center; border-radius:10px;">
-            <h2 class="title is-5 has-text-grey">[TODO: Animation Video 1]</h2>
+      <div class="columns is-centered">
+        <div class="column">
+          <div class="info-card">
+            <div class="info-icon soft-icon">
+              <i class="fas fa-sliders-h"></i>
+            </div>
+            <h3 class="title is-5">Controllable Physics</h3>
+            <p>
+              Learns a continuous soft-to-stiff material spectrum instead of a single point estimate.
+            </p>
           </div>
         </div>
-        <div class="column is-one-third">
-          <div
-            style="background:#ddd; height:250px; display:flex; align-items:center; justify-content:center; border-radius:10px;">
-            <h2 class="title is-5 has-text-grey">[TODO: Animation Video 2]</h2>
+
+        <div class="column">
+          <div class="info-card">
+            <div class="info-icon dataset-icon">
+              <i class="fas fa-cubes"></i>
+            </div>
+            <h3 class="title is-5">PixieMultiVerse</h3>
+            <p>
+              Provides physically plausible material property ranges for supervised generative physics learning.
+            </p>
           </div>
         </div>
-        <div class="column is-one-third">
-          <div
-            style="background:#ddd; height:250px; display:flex; align-items:center; justify-content:center; border-radius:10px;">
-            <h2 class="title is-5 has-text-grey">[TODO: Animation Video 3]</h2>
+
+        <div class="column">
+          <div class="info-card">
+            <div class="info-icon solver-icon">
+              <i class="fas fa-project-diagram"></i>
+            </div>
+            <h3 class="title is-5">Multi-Solver Output</h3>
+            <p>
+              Generates simulation-ready parameters for MPM, LBS, and Spring-Mass systems.
+            </p>
           </div>
         </div>
       </div>
 
-      <!-- Quantitative Results -->
-      <h3 class="title is-4 mt-6">Quantitative Results</h3>
-      <div class="content has-text-justified">
-        <p>
-          <b>State-of-the-Art Accuracy:</b> UniPixie achieves profound improvements in physical property regression,
-          recording a Young's Modulus (logE) MSE of 0.0091—more than twice as accurate as the previous best
-          deterministic method (PIXIE). Furthermore, it produces simulation-ready parameters across three disparate
-          physics paradigms simultaneously in ~21.6 seconds, orders of magnitude faster than test-time optimization
-          methods like Vid2Sim (521s) or Spring-Gaus (4375s).
+      <div class="columns has-text-centered mt-5">
+        <div class="column">
+          <div class="stat-card">
+            <div class="stat-number">1,410</div>
+            <div class="stat-label">3D Assets</div>
+          </div>
+        </div>
+        <div class="column">
+          <div class="stat-card">
+            <div class="stat-number">10</div>
+            <div class="stat-label">Semantic Classes</div>
+          </div>
+        </div>
+        <div class="column">
+          <div class="stat-card">
+            <div class="stat-number stat-number-khaki-glow" data-value="3">3</div>
+            <div class="stat-label">Physics Solvers</div>
+          </div>
+        </div>
+        <div class="column">
+          <div class="stat-card">
+            <div class="stat-number">E, ν, ρ, ID</div>
+            <div class="stat-label">Material Annotations</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content mt-5">
+        <figure class="image">
+          <img class="rounded-media" src="./static/images/dataset_pipeline.png"
+            alt="PixieMultiVerse annotation pipeline.">
+        </figure>
+        <p class="has-text-centered figure-caption">
+          PixieMultiVerse annotates material property ranges through VLM-proposed constraints, CLIP-grounded
+          segmentation, boundary simulations, and human verification.
         </p>
-        <div
-          style="background:#ddd; height:250px; display:flex; align-items:center; justify-content:center; border-radius:10px; margin-bottom:20px;">
-          <h2 class="title is-5 has-text-grey">[TODO: Quantitative Results Table/Chart]</h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-band section-method" id="method">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Method Overview</h2>
+
+      <p class="section-lead section-copy has-text-centered">
+        A shared physics-aware latent representation is decoded into solver-specific physical parameters under
+        <b>α</b> control.
+      </p>
+
+      <figure class="image mt-4">
+        <img class="rounded-media" src="./static/images/method_overview.png" alt="UniPixie method overview.">
+      </figure>
+
+      <div class="columns mt-5">
+        <div class="column">
+          <div class="method-step">
+            <span class="step-index">1</span>
+            <h3 class="title is-5">Visual Feature Lifting</h3>
+            <p>
+              Multi-view visual features are lifted into a voxelized CLIP feature grid.
+            </p>
+          </div>
         </div>
-        <div
-          style="background:#ddd; height:250px; display:flex; align-items:center; justify-content:center; border-radius:10px; margin-bottom:20px;">
-          <h2 class="title is-5 has-text-grey">[TODO: Qualitative comparison visualization against baselines]</h2>
+
+        <div class="column">
+          <div class="method-step">
+            <span class="step-index">2</span>
+            <h3 class="title is-5">Shared Physics Latent</h3>
+            <p>
+              A unified grid encoder produces solver-agnostic latent tokens.
+            </p>
+          </div>
+        </div>
+
+        <div class="column">
+          <div class="method-step">
+            <span class="step-index">3</span>
+            <h3 class="title is-5">Flow-Matching Decoders</h3>
+            <p>
+              α-conditioned decoders generate MPM, LBS, and Spring-Mass parameters.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="alpha-panel mt-5">
+        <div class="alpha-labels math-labels">
+          <span>\(\mathbf{Soft}\ \alpha = 0\)</span>
+          <span>\(\mathbf{Mid}\ \alpha = 0.5\)</span>
+          <span>\(\mathbf{Stiff}\ \alpha = 1\)</span>
+        </div>
+        <div class="alpha-gradient"></div>
+        <div class="alpha-formula">
+          \[
+            y_{\alpha} = (1 - \alpha)y_{\min} + \alpha y_{\max}
+          \]
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Zero-shot Transfer Section -->
-  <section class="section">
+  <section class="section section-band section-results results-section" id="results">
     <div class="container is-max-desktop">
-      <div class="columns is-centered">
-        <div class="column is-full-width">
-          <h2 class="title is-3">Controllable Generation & Multi-Solver Analysis</h2>
-          <div class="content has-text-justified">
-            <p>
-              UniPixie's core novelty is the ability to generate a controllable distribution of physical properties. By
-              adjusting the scalar parameter α from 0.0 (soft) to 1.0 (stiff), the framework produces a meaningful and
-              well-behaved distribution of physical values mapped directly to simulation outcomes. For instance, at
-              α=0.0 an object is compliant and deforms upon impact, while at α=1.0 it behaves as a rigid body.
-            </p>
-            <div
-              style="background:#eee; height:350px; display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:10px;">
-              <h2 class="title is-4 has-text-grey">[TODO: Interactive Slider Component]</h2>
-              <p class="has-text-grey">Feature view: Material / Young's E / Density / Poisson ν</p>
+      <h2 class="title is-3 has-text-centered">Results</h2>
+  
+      <p class="section-lead section-copy has-text-centered">
+        UniPixie improves continuous physical property prediction, supports multiple physics solvers,
+        and generates controllable soft-to-stiff dynamics from the same visual input.
+      </p>
+  
+      <!-- Table 1 -->
+      <div class="result-block mt-6">
+        <h3 class="title is-4">Physical Property Regression</h3>
+  
+        <div class="table-image-wrapper">
+          <img class="result-table-image"
+            src="./static/images/table1_property_regression.png"
+            alt="Table 1: Quantitative comparison of physical property regression.">
+        </div>
+  
+        <p class="result-insight">
+          <b>Insight.</b> UniPixie achieves the best continuous property prediction, reducing
+          Young's Modulus error from PIXIE's <b>0.0205</b> to <b>0.0091</b> while maintaining strong
+          simulation fidelity.
+        </p>
+      </div>
+  
+      <!-- Table 2 -->
+      <div class="result-block mt-6">
+        <h3 class="title is-4">Solver-specific Quantitative Comparison</h3>
+  
+        <div class="table-image-wrapper">
+          <img class="result-table-image"
+            src="./static/images/table2_solver_specific.png"
+            alt="Table 2: Solver-specific quantitative comparison across MPM, LBS, and Spring-Mass solvers.">
+        </div>
+  
+        <p class="result-insight">
+          <b>Insight.</b> A single unified UniPixie model performs competitively or better than
+          solver-specialized baselines across <b>MPM</b>, <b>LBS</b>, and <b>Spring-Mass</b>, while avoiding
+          expensive test-time optimization.
+        </p>
+      </div>
+  
+      <!-- Video Demos -->
+      <div class="result-block mt-6">
+        <h3 class="title is-4 has-text-centered">Video Demonstrations</h3>
+  
+        <div class="video-switcher mt-4">
+          <button class="video-switcher-arrow prev" aria-label="Previous video">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+        
+          <div class="video-switcher-viewport">
+            <div class="video-switcher-track">
+        
+              <div class="video-switcher-slide">
+                <div class="media-card result-video-card">
+                  <div class="video-frame">
+                    <video
+                      class="demo-video display-only-video"
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                      preload="metadata"
+                      disablepictureinpicture
+                      controlslist="nodownload nofullscreen noremoteplayback"
+                      oncontextmenu="return false;"
+                      poster="./static/images/table1_property_regression.png">
+                      <source src="./static/videos/fig4_qualitative_comparison.mp4" type="video/mp4">
+                    </video>
+                  </div>
+        
+                  <h4 class="title is-5 mt-3">
+                    Qualitative Comparison of Predicted Dynamics
+                  </h4>
+        
+                  <p>
+                    UniPixie generates stable and plausible dynamics, avoiding common failure modes such as
+                    overly rigid motion or simulation collapse.
+                  </p>
+                </div>
+              </div>
+        
+              <div class="video-switcher-slide">
+                <div class="media-card result-video-card">
+                  <video
+                      class="demo-video display-only-video"
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                      preload="metadata"
+                      disablepictureinpicture
+                      controlslist="nodownload nofullscreen noremoteplayback"
+                      oncontextmenu="return false;"
+                      poster="./static/images/table2_solver_specific.png">
+                      <source src="./static/videos/fig5_multisolver_generation.mp4" type="video/mp4">
+                  </video>
+        
+                  <h4 class="title is-5 mt-3">
+                    Controllable Multi-Solver Generation vs. Specialists
+                  </h4>
+        
+                  <p>
+                    Adjusting <b>α</b> produces a smooth soft-to-stiff spectrum, and the same unified model
+                    supports MPM, LBS, and Spring-Mass simulation backends.
+                  </p>
+                </div>
+              </div>
+        
             </div>
-            <div class="columns is-mobile is-multiline mt-4">
-              <!-- Thumbnails -->
-              <div class="column is-2">
-                <div
-                  style="background:#ddd; height:60px; border-radius:5px; text-align:center; line-height:60px; color:#999; font-size:12px;">
-                  [Thumb 1]</div>
-              </div>
-              <div class="column is-2">
-                <div
-                  style="background:#ddd; height:60px; border-radius:5px; text-align:center; line-height:60px; color:#999; font-size:12px;">
-                  [Thumb 2]</div>
-              </div>
-              <div class="column is-2">
-                <div
-                  style="background:#ddd; height:60px; border-radius:5px; text-align:center; line-height:60px; color:#999; font-size:12px;">
-                  [Thumb 3]</div>
-              </div>
-              <div class="column is-2">
-                <div
-                  style="background:#ddd; height:60px; border-radius:5px; text-align:center; line-height:60px; color:#999; font-size:12px;">
-                  [Thumb 4]</div>
-              </div>
-              <div class="column is-2">
-                <div
-                  style="background:#ddd; height:60px; border-radius:5px; text-align:center; line-height:60px; color:#999; font-size:12px;">
-                  [Thumb 5]</div>
-              </div>
-              <div class="column is-2">
-                <div
-                  style="background:#ddd; height:60px; border-radius:5px; text-align:center; line-height:60px; color:#999; font-size:12px;">
-                  [Thumb 6]</div>
-              </div>
-            </div>
+          </div>
+        
+          <button class="video-switcher-arrow next" aria-label="Next video">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+        
+        <div class="video-switcher-dots mt-4">
+          <button class="video-dot is-active" data-index="0" aria-label="Show video 1"></button>
+          <button class="video-dot" data-index="1" aria-label="Show video 2"></button>
+        </div>
+  
+    </div>
+  </section>
+
+  <section class="section section-band section-resources" id="resources">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Resources</h2>
+
+      <div class="content section-copy has-text-centered">
+        <p>
+          We are preparing the code, model checkpoints, and dataset release. Please check back soon.
+        </p>
+      </div>
+
+      <div class="columns is-centered mt-4">
+        <div class="column is-one-third">
+          <div class="resource-card">
+            <span class="icon is-large">
+              <i class="fab fa-github fa-2x"></i>
+            </span>
+            <h3 class="title is-5">Code</h3>
+            <p>Coming soon after cleanup.</p>
+          </div>
+        </div>
+
+        <div class="column is-one-third">
+          <div class="resource-card">
+            <span class="icon is-large">
+              <i class="fas fa-database fa-2x"></i>
+            </span>
+            <h3 class="title is-5">Dataset</h3>
+            <p>Release instructions will be added soon.</p>
+          </div>
+        </div>
+
+        <div class="column is-one-third">
+          <div class="resource-card">
+            <span class="icon is-large">
+              <i class="fas fa-brain fa-2x"></i>
+            </span>
+            <h3 class="title is-5">Models</h3>
+            <p>Checkpoints are being prepared.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Ablation Study Section -->
-  <section class="section">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered">
-        <div class="column is-full-width">
-          <h2 class="title is-3">Ablation Study</h2>
-          <div class="content has-text-justified">
-            <p>
-              To validate the effectiveness of our Conditional Flow Matching Transformer, we trained a 3D diffusion
-              U-Net as a baseline generative model. The ablation confirms our architecture's superiority: UniPixie
-              reduces logE MSE from 0.0410 to 0.0091 and consistently improves simulation fidelity metrics (SSIM, PSNR)
-              across the board.
-            </p>
-            <div
-              style="background:#eee; height:250px; display:flex; align-items:center; justify-content:center; border-radius:10px; margin-bottom: 20px;">
-              <h2 class="title is-5 has-text-grey">[TODO: Ablation Figure]</h2>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="section" id="BibTeX">
+  <section class="section section-band section-bibtex" id="bibtex">
     <div class="container is-max-desktop content">
-      <h2 class="title">BibTeX</h2>
-      <pre><code>@article{huang2025unipixie,
-  author  = {Huang, Qilin and Huynh, Quynh Anh and Le, Long and Wang, Chen and Chen, Chuhao and Lucas, Ryan and Eaton, Eric and Liu, Lingjie},
-  title   = {UniPixie: Unified and Probabilistic 3D Physics Learning via Flow Matching},
-  journal = {arXiv preprint arXiv:TODO},
-  year    = {2025},
-}</code></pre>
+      <h2 class="title is-3 has-text-centered">BibTeX</h2>
+      <pre><code>@InProceedings{Huang_2026_CVPR,
+      author    = {Huang, Qilin and Huynh, Quynh Anh and Le, Long and Wang, Chen and Chen, Chuhao and Lucas, Ryan and Eaton, Eric and Liu, Lingjie},
+      title     = {UniPixie: Unified and Probabilistic 3D Physics Learning via Flow Matching},
+      booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+      month     = {June},
+      year      = {2026},
+      pages     = {19907-19916}
+    }</code></pre>
     </div>
   </section>
-
 
   <footer class="footer">
     <div class="container">
       <div class="content has-text-centered">
-        <a class="icon-link" href="javascript:void(0)" title="TODO: Paper PDF Link">
+        <a class="icon-link" href="https://openaccess.thecvf.com/content/CVPR2026/papers/Huang_UniPixie_Unified_and_Probabilistic_3D_Physics_Learning_via_Flow_Matching_CVPR_2026_paper.pdf" title="Paper PDF">
           <i class="fas fa-file-pdf"></i>
         </a>
-        <a class="icon-link external-link" href="https://github.com/unipixie/unipixie">
+        <a class="icon-link external-link" href="https://github.com/unipixie" title="Project GitHub organization">
           <i class="fab fa-github"></i>
         </a>
       </div>
+
       <div class="columns is-centered">
         <div class="column is-8">
-          <div class="content">
+          <div class="content has-text-centered">
             <p>
-              This website is licensed under a <a rel="license"
-                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
-                Commons Attribution-ShareAlike 4.0 International License</a>.
-            </p>
-            <p>
-              This webpage template is adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
+              This webpage template is adapted from
+              <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
               We thank the authors for open-sourcing their source code.
             </p>
           </div>
