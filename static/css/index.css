@@ -97,14 +97,6 @@ pre {
   margin-bottom: 1.75rem;
 }
 
-.button.coming-soon,
-.button.coming-soon:hover {
-  opacity: 0.58;
-  pointer-events: none;
-  cursor: not-allowed;
-  text-decoration: none;
-}
-
 .publication-video {
   position: relative;
   width: 100%;
@@ -555,8 +547,29 @@ pre {
 
 
 .resource-card {
-  padding: 1.5rem;
+  display: block;
+  padding: 1.5rem 1rem;
   text-align: center;
+}
+
+.resource-card:hover,
+.resource-card:focus-visible {
+  border-color: #0284c7;
+  text-decoration: none;
+}
+
+.resource-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: #0369a1;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.resource-link svg,
+.resource-link i {
+  margin-left: 0.25rem;
+  font-size: 0.8em;
 }
 
 .resource-card .icon {

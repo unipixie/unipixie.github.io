@@ -1,6 +1,6 @@
 # UniPixie: Unified and Probabilistic 3D Physics Learning via Flow Matching
 
-This repository contains the source code for the [UniPixie project webpage](https://github.com/unipixie).
+This repository contains the source code for the [UniPixie project webpage](https://unipixie.github.io/).
 
 ## Citation
 
